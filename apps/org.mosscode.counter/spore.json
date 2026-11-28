@@ -1,0 +1,5 @@
+{
+  "source": "https://github.com/mosscode-os/sdk.git",
+  "commit": "76fac96b9dac4911832dab9eac7f54fc4dca3bfa",
+  "path": "examples/counter"
+}
