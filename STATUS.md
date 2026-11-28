@@ -1,7 +1,7 @@
 # STATUS – Spores (Store-Katalog)
 
 ## Aktueller Stand
-- Katalog mit einer App: `org.mosscode.counter` (Zähler aus dem SDK, Commit fest).
+- Katalog mit zwei Apps: `org.mosscode.counter` (Zähler) und `org.mosscode.reader` (Leser), beide aus dem SDK mit festem Commit; gebaut mit SDK v0.3.0.
 - `tools/build.sh` baut jede App aus ihrer Quelle mit der SDK-Version aus `sdk.txt`, prüft die `id` und schreibt `index.json` + `index.json.sig` mit dem Katalogschlüssel. Lokal getestet; das Gerät (Simulator) installiert daraus.
 
 ## Offene Aufgaben
