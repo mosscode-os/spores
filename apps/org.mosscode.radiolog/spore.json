@@ -1,5 +1,5 @@
 {
-  "source": "https://github.com/mosscode-os/sdk.git",
-  "commit": "ec44b415b5426386e5d97755cc0a33a9014a0141",
-  "path": "examples/radiolog"
+  "source": "https://github.com/mosscode-os/radiolog.git",
+  "commit": "e78f708ad27c9e01f908306168c3109b1ed1d20c",
+  "path": "."
 }

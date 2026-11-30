@@ -1,5 +1,5 @@
 {
-  "source": "https://github.com/mosscode-os/sdk.git",
-  "commit": "d49cf2e8f0e5767b3c82772179f581448a562d22",
-  "path": "examples/reader"
+  "source": "https://github.com/mosscode-os/reader.git",
+  "commit": "763937778bb2ebdff462cf182d13aacb91c63106",
+  "path": "."
 }

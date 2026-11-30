@@ -14,13 +14,13 @@ tools/build.sh         baut alle Apps und schreibt den signierten Katalog
 
 ```json
 {
-  "source": "https://github.com/mosscode-os/sdk.git",
+  "source": "https://github.com/mosscode-os/counter.git",
   "commit": "<voller Commit-Hash>",
-  "path": "examples/counter"
+  "path": "."
 }
 ```
 
-Im Pfad liegen `app.json` (siehe [SDK](https://github.com/mosscode-os/sdk#paket-bauen)) und die C-Quellen. Der Ordnername unter `apps/` muss die `id` der App sein.
+Jede App hat ihr eigenes Repo; der Commit ist der ihres Versions-Tags. Im Pfad liegen `app.json` (siehe [SDK](https://github.com/mosscode-os/sdk#paket-bauen)), die C-Quellen und optional `assets/`. Der Ordnername unter `apps/` muss die `id` der App sein.
 
 ## Katalog bauen
 
