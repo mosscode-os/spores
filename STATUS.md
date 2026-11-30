@@ -1,7 +1,7 @@
 # STATUS – Spores (Store-Katalog)
 
 ## Aktueller Stand
-- Katalog mit vier Apps aus dem SDK mit festem Commit: `org.mosscode.counter` (Zähler), `org.mosscode.reader` (Leser 1.1.0), `org.mosscode.radiolog` (Funkbuch 1.0.0, braucht Gate-ABI 0.8, Rechte `LORA_RX`/`LORA_TX`) und `org.mosscode.namebadge` (Namensschild 1.0.0 für den 40C3, braucht Gate-ABI 0.12, Recht `CANVAS`, bringt Assets mit); gebaut mit SDK v0.7.0 (`--check` grün, `dist/` signiert).
+- Katalog mit vier Apps aus dem SDK mit festem Commit: `org.mosscode.counter` (Zähler), `org.mosscode.reader` (Leser 1.1.0), `org.mosscode.radiolog` (Funkbuch 1.0.0, braucht Gate-ABI 0.8, Rechte `LORA_RX`/`LORA_TX`) und `org.mosscode.namebadge` („40C3_Namebadge“ 1.1.0, braucht Gate-ABI 0.12, Recht `CANVAS`, bringt Assets mit); gebaut mit SDK v0.8.0 (`--check` grün, `dist/` signiert).
 - `tools/build.sh` baut jede App aus ihrer Quelle mit der SDK-Version aus `sdk.txt`, prüft die `id` und schreibt `index.json` + `index.json.sig` mit dem Katalogschlüssel. Lokal getestet; das Gerät (Simulator) installiert daraus.
 
 ## Offene Aufgaben
