@@ -5,7 +5,7 @@
 - `tools/build.sh` baut jede App aus ihrer Quelle mit der SDK-Version aus `sdk.txt`, prüft die `id` und schreibt `index.json` + `index.json.sig` mit dem Katalogschlüssel. Lokal getestet; das Gerät (Simulator) installiert daraus.
 
 ## Offene Aufgaben
-- Signieren im CI nach dem Merge (Gitea-Actions auf git.krabe.lol oder GitHub), Schlüssel als Secret.
+- Signieren im CI nach dem Merge (GitHub), Schlüssel als Secret.
 - Veröffentlichen als Release (`releases/latest/download`, so steht es in den URLs des Katalogs).
 - Prüfungen für Pull Requests: Größe, Rechte, Simulator-Lauf; Review-Pflicht für `LORA_TX`, `SECRETS`, `BACKGROUND`.
 - Mehrere Versionen pro App (der Plan nennt die letzten drei).
