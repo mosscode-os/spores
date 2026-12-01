@@ -1,7 +1,7 @@
 # STATUS – Spores (Store-Katalog)
 
 ## Aktueller Stand
-- Katalog mit vier Apps aus ihren eigenen Repos (`counter`, `reader`, `radiolog`, `40c3-namebadge`, Commit des Versions-Tags), alle auf Deutsch und Englisch und mit Gate-ABI 0.14: `org.mosscode.counter` (Zähler 1.1.0), `org.mosscode.reader` (Leser 1.2.0), `org.mosscode.radiolog` (Funkbuch 1.1.0, Rechte `LORA_RX`/`LORA_TX`) und `org.mosscode.namebadge` („40C3_Namebadge“ 1.2.0, Recht `CANVAS`, bringt Assets mit); gebaut mit SDK v0.10.1 (`--check` grün, `dist/` signiert). Dazu die Sprachpakete `org.mosscode.lang-fr` (Französisch 1.0.0) und `org.mosscode.lang-pl` (Polnisch 1.0.0) aus den Repos `lang-fr` und `lang-pl`; gebaut wie Apps über `pack-app.sh` (SDK v0.10.1).
+- Katalog mit vier Apps aus ihren eigenen Repos (`counter`, `reader`, `radiolog`, `40c3-namebadge`, Commit des Versions-Tags), alle auf Deutsch und Englisch und mit Gate-ABI 0.14: `org.mosscode.counter` (Zähler 1.1.0), `org.mosscode.reader` (Leser 1.2.0), `org.mosscode.radiolog` (Funkbuch 1.1.0, Rechte `LORA_RX`/`LORA_TX`) und `org.mosscode.namebadge` („40C3_Namebadge“ 1.2.0, Recht `CANVAS`, bringt Assets mit); gebaut mit SDK v0.10.2 (`--check` grün, `dist/` signiert). Dazu die Sprachpakete `org.mosscode.lang-fr` (Französisch 1.1.0) und `org.mosscode.lang-pl` (Polnisch 1.1.0) und die Tastaturpakete `org.mosscode.kbd-fr` (AZERTY 1.0.0) und `org.mosscode.kbd-pl` (Polnisch 1.0.0) aus ihren Repos; gebaut wie Apps über `pack-app.sh`.
 - `tools/build.sh` baut jede App aus ihrer Quelle mit der SDK-Version aus `sdk.txt`, prüft die `id` und schreibt `index.json` + `index.json.sig` mit dem Katalogschlüssel. Lokal getestet; das Gerät (Simulator) installiert daraus.
 
 ## Offene Aufgaben
