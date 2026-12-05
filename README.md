@@ -1,13 +1,24 @@
 # Spores
 
-Katalog des App-Stores von [Mosscode](https://github.com/mosscode-os/mosscode). Jede App liegt hier nur als Verweis auf ihren Quellcode; gebaut, gepackt und signiert wird sie aus genau dieser Quelle. So passt jedes Paket zum Code, aus dem es entstanden ist.
+**English** · [Deutsch](README.de.md)
 
-## Aufbau
+> [!WARNING]
+> **Never tested on real hardware.** Mosscode has so far only run in the desktop simulator and in host tests. The drivers for the M5Stack PaperMono (e-paper, touch, LoRa, NFC, power) have not run on a real device yet; hardware bring-up starts in mid-December 2026. Flashing may fail or leave the device in a state that needs recovery. Use at your own risk.
+
+Catalog of the app store of [Mosscode](https://github.com/mosscode-os/mosscode). Each app is only a reference to its source code here; it is built, packed and signed from exactly that source. This way every package matches the code it was made from.
+
+This is what the store looks like in the simulator (German UI):
+
+<table>
+<tr><td align="center"><img src="docs/images/07-store.png" width="200" alt="Store"><br>Store</td><td align="center"><img src="docs/images/85-store-suche.png" width="200" alt="Store: search"><br>Store: search</td><td align="center"><img src="docs/images/08-store-details.png" width="200" alt="Store: details"><br>Store: details</td><td align="center"><img src="docs/images/09-store-rechte.png" width="200" alt="Store: capabilities when installing"><br>Store: capabilities when installing</td></tr>
+</table>
+
+## Layout
 
 ```
-apps/<id>/spore.json   Quelle der App: Repo, Commit, Pfad
-sdk.txt                SDK-Version, mit der gebaut wird
-tools/build.sh         baut alle Apps und schreibt den signierten Katalog
+apps/<id>/spore.json   source of the app: repo, commit, path
+sdk.txt                SDK version used for building
+tools/build.sh         builds all apps and writes the signed catalog
 ```
 
 `spore.json`:
@@ -15,34 +26,40 @@ tools/build.sh         baut alle Apps und schreibt den signierten Katalog
 ```json
 {
   "source": "https://github.com/mosscode-os/counter.git",
-  "commit": "<voller Commit-Hash>",
+  "commit": "<full commit hash>",
   "path": "."
 }
 ```
 
-Jede App hat ihr eigenes Repo; der Commit ist der ihres Versions-Tags. Im Pfad liegen `app.json` (siehe [SDK](https://github.com/mosscode-os/sdk#paket-bauen)), die C-Quellen und optional `assets/`. Der Ordnername unter `apps/` muss die `id` der App sein.
+Each app has its own repo; the commit is that of its version tag. The path contains `app.json` (see [SDK](https://github.com/mosscode-os/sdk/blob/main/README.md#building-a-package)), the C sources and optionally `assets/`. The folder name under `apps/` must be the `id` of the app.
 
-## Katalog bauen
+## Building the catalog
 
-Braucht git, python3, clang mit dem Ziel `wasm32` und das Werkzeug `spore` aus dem OS-Repo (`cmake -S host -B build-host` in `mosscode`).
+Needs git, python3, clang with the `wasm32` target and the `spore` tool from the OS repo (`cmake -S host -B build-host` in `mosscode`).
 
 ```sh
-tools/build.sh --check          # nur bauen und prüfen (für Pull Requests)
-tools/build.sh dist/            # bauen und signieren -> dist/index.json, index.json.sig, *.spore
+tools/build.sh --check          # only build and check (for pull requests)
+tools/build.sh dist/            # build and sign -> dist/index.json, index.json.sig, *.spore
 ```
 
-Signiert wird mit dem Katalogschlüssel aus `MC_CATALOG_KEY` (Standard `~/.config/mosscode/keys/catalog-official.key`). Der geheime Schlüssel gehört nie in dieses Repo; das Gerät vertraut dem öffentlichen Schlüssel in `mosscode/main/mc_catalog_keys.h`.
+Signing uses the catalog key from `MC_CATALOG_KEY` (default `~/.config/mosscode/keys/catalog-official.key`). The secret key never belongs in this repo; the device trusts the public key in `mosscode/main/mc_catalog_keys.h`.
 
-Der Katalog trägt einen Zeitstempel. Ein Gerät lehnt einen Katalog ab, der älter ist als der zuletzt geladene, damit niemand alte, fehlerhafte Versionen zurückspielen kann.
+The catalog carries a timestamp. A device rejects a catalog that is older than the last one it loaded, so nobody can replay old, faulty versions.
 
-## Auf das Gerät
+## On the device
 
-Bis es WLAN gibt, kommt der Katalog über die SD-Karte: den Inhalt von `dist/` nach `/store/` auf der Karte kopieren. Die Store-App liest `store/index.json`, prüft die Signatur und installiert Pakete aus demselben Ordner nach `/apps/<id>/`.
+With Wi-Fi, the store app loads the catalog itself: from `https://github.com/mosscode-os/spores/releases/latest/download` (`index.json`, `index.json.sig`). It replaces the catalog on the card only if it is correctly signed and not older; it downloads packages when installing.
 
-## App einreichen
+Without a network, the SD card still works: copy the contents of `dist/` to `/store/` on the card. The store app reads `store/index.json`, verifies the signature and installs packages from the same folder to `/apps/<id>/`. Installed apps then look like this in the store:
 
-Pull Request mit einem neuen Ordner `apps/<id>/spore.json`. Geprüft werden Manifest, Größe und Rechte. Apps mit `LORA_TX`, `SECRETS` oder `BACKGROUND` brauchen ein menschliches Review. Signiert wird erst nach dem Merge.
+<table>
+<tr><td align="center"><img src="docs/images/10-store-installiert.png" width="200" alt="Store: installed"><br>Store: installed</td></tr>
+</table>
 
-## Lizenz
+## Submitting an app
 
-Die Werkzeuge stehen unter MIT, siehe [LICENSE](LICENSE). Jede App hat die Lizenz ihres Quell-Repos.
+Pull request with a new folder `apps/<id>/spore.json`. The manifest, size and capabilities are checked. Apps with `LORA_TX`, `SECRETS` or `BACKGROUND` need a human review. Signing happens only after the merge.
+
+## License
+
+The tools are under MIT, see [LICENSE](LICENSE). Each app has the license of its source repo.
